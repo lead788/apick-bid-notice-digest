@@ -1,0 +1,105 @@
+{
+  "id": "apick-bid-notice-digest",
+  "bin": "bid-notice-digest",
+  "title": "입찰 공고 다이제스트",
+  "description": "물품·공사·용역 입찰 공고를 모아 공고명·수요기관·마감·추정금액 표를 만들고 새 공고만 표시합니다.",
+  "usage": "",
+  "input": {
+    "type": "none"
+  },
+  "options": [
+    {
+      "name": "biz-type",
+      "help": "업무 구분",
+      "default": "용역",
+      "choices": [
+        "물품",
+        "공사",
+        "용역",
+        "외자"
+      ]
+    },
+    {
+      "name": "page",
+      "help": "쪽 번호",
+      "default": "1"
+    },
+    {
+      "name": "rows",
+      "help": "쪽당 건수",
+      "default": "50"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/bid_notice",
+      "params": {
+        "bizType": "{opt.biz-type}",
+        "pageNo": "{opt.page}",
+        "numOfRows": "{opt.rows}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "공고번호",
+      "path": [
+        "bidNtceNo",
+        "notice_no"
+      ]
+    },
+    {
+      "name": "공고명",
+      "path": [
+        "bidNtceNm",
+        "title"
+      ],
+      "fmt": "cut:60"
+    },
+    {
+      "name": "수요기관",
+      "path": [
+        "dminsttNm",
+        "agency"
+      ]
+    },
+    {
+      "name": "마감",
+      "path": [
+        "bidClseDt",
+        "deadline"
+      ]
+    },
+    {
+      "name": "추정금액",
+      "path": [
+        "presmptPrce",
+        "amount"
+      ],
+      "fmt": "won"
+    }
+  ],
+  "rows": {
+    "path": [
+      "items",
+      "results"
+    ]
+  },
+  "summary": [
+    {
+      "type": "changed",
+      "title": "새 공고"
+    }
+  ],
+  "watch": {
+    "key": [
+      "공고번호"
+    ],
+    "fields": [
+      "공고명"
+    ],
+    "markFirstRun": true
+  },
+  "noInputColumn": true
+}

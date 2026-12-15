@@ -1,0 +1,44 @@
+{
+  "sampleKind": "none",
+  "sampleFile": "sample.txt",
+  "sampleOptions": {
+    "biz-type": "용역"
+  },
+  "mock": {
+    "/rest/bid_notice": {
+      "items": [
+        {
+          "bidNtceNo": "20261100001",
+          "bidNtceNm": "예시 시스템 유지보수 용역",
+          "dminsttNm": "예시시청",
+          "bidClseDt": "2026-12-10 10:00",
+          "presmptPrce": 50000000
+        }
+      ],
+      "cost": 50
+    }
+  },
+  "expect": {
+    "공고번호": "20261100001",
+    "추정금액": "50,000,000"
+  },
+  "expectedRows": [
+    {
+      "공고번호": "20261100001",
+      "공고명": "예시 시스템 유지보수 용역",
+      "수요기관": "예시시청",
+      "마감": "2026-12-10 10:00",
+      "추정금액": "50,000,000",
+      "처리상태": "완료",
+      "변동": "신규"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/bid_notice"
+  ],
+  "expectedFirstParams": {
+    "bizType": "용역",
+    "pageNo": "1",
+    "numOfRows": "50"
+  }
+}
