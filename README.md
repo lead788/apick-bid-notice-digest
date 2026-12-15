@@ -28,7 +28,7 @@ API 키는 [apick.app](https://apick.app) 가입 후 마이페이지에서 발�
 ## 사용법
 
 ```bash
-node bin/bid-notice-digest.mjs --biz-type 용역
+node bin/bid-notice-digest.mjs --biz-type 용역 --start 20261201 --end 20261207
 ```
 
 **입력** — 입력 파일이 없습니다. 옵션만으로 실행합니다.
@@ -38,6 +38,8 @@ node bin/bid-notice-digest.mjs --biz-type 용역
 | 옵션 | 설명 | 기본값 |
 | --- | --- | --- |
 | `--biz-type` | 업무 구분 | `용역` |
+| `--start` | 조회 시작일 YYYYMMDD | 필수 |
+| `--end` | 조회 종료일 YYYYMMDD | 필수 |
 | `--page` | 쪽 번호 | `1` |
 | `--rows` | 쪽당 건수 | `50` |
 | `--out <파일>` | 결과 저장. 확장자(csv·json·md·html)로 형식 결정 | 표준 출력 |

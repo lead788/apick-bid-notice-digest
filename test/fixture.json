@@ -2,7 +2,9 @@
   "sampleKind": "none",
   "sampleFile": "sample.txt",
   "sampleOptions": {
-    "biz-type": "용역"
+    "biz-type": "용역",
+    "start": "20261201",
+    "end": "20261207"
   },
   "mock": {
     "/rest/bid_notice": {
@@ -38,6 +40,8 @@
   ],
   "expectedFirstParams": {
     "bizType": "용역",
+    "startDate": "20261201",
+    "endDate": "20261207",
     "pageNo": "1",
     "numOfRows": "50"
   }

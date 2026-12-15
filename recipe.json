@@ -20,6 +20,16 @@
       ]
     },
     {
+      "name": "start",
+      "help": "조회 시작일 YYYYMMDD",
+      "required": true
+    },
+    {
+      "name": "end",
+      "help": "조회 종료일 YYYYMMDD",
+      "required": true
+    },
+    {
       "name": "page",
       "help": "쪽 번호",
       "default": "1"
@@ -36,6 +46,8 @@
       "endpoint": "/rest/bid_notice",
       "params": {
         "bizType": "{opt.biz-type}",
+        "startDate": "{opt.start}",
+        "endDate": "{opt.end}",
         "pageNo": "{opt.page}",
         "numOfRows": "{opt.rows}"
       }
@@ -46,14 +58,16 @@
       "name": "공고번호",
       "path": [
         "bidNtceNo",
-        "notice_no"
+        "notice_no",
+        "bid_no"
       ]
     },
     {
       "name": "공고명",
       "path": [
         "bidNtceNm",
-        "title"
+        "title",
+        "bid_name"
       ],
       "fmt": "cut:60"
     },
@@ -68,14 +82,16 @@
       "name": "마감",
       "path": [
         "bidClseDt",
-        "deadline"
+        "deadline",
+        "close_at"
       ]
     },
     {
       "name": "추정금액",
       "path": [
         "presmptPrce",
-        "amount"
+        "amount",
+        "budget"
       ],
       "fmt": "won"
     }
@@ -83,7 +99,8 @@
   "rows": {
     "path": [
       "items",
-      "results"
+      "results",
+      "largest"
     ]
   },
   "summary": [
